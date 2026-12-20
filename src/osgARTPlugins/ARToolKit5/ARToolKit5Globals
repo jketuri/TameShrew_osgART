@@ -1,0 +1,18 @@
+#ifndef OSGART_ARTOOLKIT5GLOBALS
+#define OSGART_ARTOOLKIT5GLOBALS 1
+
+// ARToolKit5 (libAR / libARvideo) headers.  All of them carry their own
+// extern "C" guards for C++.
+#include <AR/config.h>
+#include <AR/ar.h>
+#include <AR/arMulti.h>
+#include <AR/param.h>
+#include <AR/paramGL.h>
+#include <AR/video.h>
+#include <AR/videoLuma.h>
+
+#ifndef AR_HAVE_HEADER_VERSION_5_4
+#error ARToolKit v5.4 (arDetectMarker taking an AR2VideoBufferT) is required to build the osgART ARToolKit5 plugin.
+#endif
+
+#endif // OSGART_ARTOOLKIT5GLOBALS

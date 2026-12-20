@@ -1,0 +1,86 @@
+#ifndef OSGART_ARTOOLKIT5_TARGETS
+#define OSGART_ARTOOLKIT5_TARGETS 1
+
+#include <string>
+
+#include "osgART/Export"
+#include "osgART/Target"
+
+#include "ARToolKit5Globals"
+
+namespace osgART {
+
+	/**
+	 * A single square pattern target (ARToolKit 5 template matching).
+	 * The pattern is owned by the tracker's ARPattHandle.
+	 */
+	class ARToolKit5SingleTarget : public Target
+	{
+	public:
+		virtual bool isSameKindAs(const osg::Object* obj) const {
+			return dynamic_cast<const ARToolKit5SingleTarget*>(obj) != 0L;
+		}
+		virtual const char* className() const { return "ARToolKit5SingleTarget"; }
+
+		ARToolKit5SingleTarget();
+
+		bool initialise(ARPattHandle* pattHandle, const std::string& pattFile,
+			double width, double center[2]);
+
+		virtual void setActive(bool a);
+
+		void update(ARMarkerInfo* markerInfo, AR3DHandle* ar3DHandle, bool useHistory);
+
+		int getPatternID() const { return _pattId; }
+		double getPatternWidth() const { return _pattWidth; }
+		const double* getPatternCenter() const { return _pattCenter; }
+
+		TargetType getType() const { return Target::TARGET_SINGLE; }
+
+		/** called by the tracker when it releases its pattern handle */
+		void detach() { _pattHandle = 0L; _pattId = -1; }
+
+	protected:
+		virtual ~ARToolKit5SingleTarget() {}
+
+		ARPattHandle*	_pattHandle;
+		int				_pattId;
+		double			_pattWidth;
+		double			_pattCenter[2];
+		ARdouble		_pattTrans[3][4];
+		bool			_initialData;
+	};
+
+	/**
+	 * A multi-marker target read from an ARToolKit multi-marker config file.
+	 */
+	class ARToolKit5MultiTarget : public Target
+	{
+	public:
+		virtual bool isSameKindAs(const osg::Object* obj) const {
+			return dynamic_cast<const ARToolKit5MultiTarget*>(obj) != 0L;
+		}
+		virtual const char* className() const { return "ARToolKit5MultiTarget"; }
+
+		ARToolKit5MultiTarget();
+
+		bool initialise(ARPattHandle* pattHandle, const std::string& multiFile);
+
+		virtual void setActive(bool a);
+
+		void update(ARMarkerInfo* markerInfo, int markerCount, AR3DHandle* ar3DHandle);
+
+		TargetType getType() const { return Target::TARGET_MULTI; }
+
+		void detach() { _pattHandle = 0L; }
+
+	protected:
+		virtual ~ARToolKit5MultiTarget();
+
+		ARPattHandle*			_pattHandle;
+		ARMultiMarkerInfoT*		_multi;
+	};
+
+} // namespace osgART
+
+#endif
