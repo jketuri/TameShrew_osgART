@@ -29,7 +29,6 @@ add_subdirectory(ARToolKitPlus)
 
 #multiplatforms video/tracker plugins
 add_subdirectory(ARToolKit)
-add_subdirectory(ARToolKit5)
 
 #multiplatforms sensor/tracker plugins
 
